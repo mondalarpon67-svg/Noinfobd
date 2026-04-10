@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>ɴᴜᴍʙᴇʀ ɪɴꜰᴏ ʙᴅ | ARPON HK</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Roboto', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #0a0f1e 0%, #0c1222 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+
+    .glass-card {
+      max-width: 650px;
+      width: 100%;
+      background: rgba(18, 25, 45, 0.75);
+      backdrop-filter: blur(12px);
+      border-radius: 2.5rem;
+      border: 1px solid rgba(72, 187, 255, 0.25);
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 255, 255, 0.1) inset;
+      padding: 1.8rem 2rem 2rem;
+      transition: all 0.3s ease;
+    }
+
+    .owner-badge {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px dashed rgba(0, 255, 255, 0.5);
+      padding-bottom: 0.85rem;
+      gap: 12px;
+    }
+
+    .app-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #C0F2FF, #3B82F6, #a855f7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+      text-shadow: 0 0 8px rgba(59,130,246,0.3);
+    }
+
+    .owner-name {
+      background: linear-gradient(135deg, rgba(0, 255, 255, 0.25), rgba(168, 85, 247, 0.3));
+      padding: 0.4rem 1.2rem;
+      border-radius: 60px;
+      font-weight: 700;
+      border: 1px solid rgba(0, 212, 255, 0.8);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 0 12px rgba(0, 200, 255, 0.5), inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+    
+    .owner-name span {
+      font-size: 1.15rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #FFF8E7, #FFD966, #FFB347);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: 1px;
+      text-shadow: 0 0 5px rgba(255,200,0,0.6);
+    }
+    
+    .owner-label {
+      font-size: 0.85rem;
+      color: #9ad7ff;
+      margin-right: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(10, 20, 35, 0.7);
+      backdrop-filter: blur(4px);
+      padding: 0.45rem 1rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #d4e6ff;
+      text-decoration: none;
+      border: 1px solid rgba(72, 187, 255, 0.4);
+      transition: all 0.25s ease;
+    }
+    
+    .social-btn:hover {
+      transform: translateY(-2px);
+      border-color: #2b9aff;
+      background: rgba(0, 160, 255, 0.2);
+      box-shadow: 0 5px 12px rgba(0,160,255,0.2);
+      color: white;
+    }
+
+    .input-group {
+      margin: 1.8rem 0 1.2rem;
+    }
+
+    .number-label {
+      display: block;
+      color: #b9d0f0;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+    }
+
+    .number-wrapper {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .phone-input {
+      flex: 3;
+      background: #0f1422;
+      border: 1.5px solid #2d3a5e;
+      border-radius: 2rem;
+      padding: 0.9rem 1.5rem;
+      font-size: 1rem;
+      color: #eef5ff;
+      font-weight: 500;
+      outline: none;
+      transition: all 0.2s;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .phone-input:focus {
+      border-color: #2b9aff;
+      box-shadow: 0 0 12px rgba(43, 154, 255, 0.4);
+      background: #0b0f1c;
+    }
+
+    .search-btn {
+      flex: 1;
+      background: linear-gradient(95deg, #0f2b4d, #0a1a32);
+      border: none;
+      padding: 0.9rem 1.2rem;
+      border-radius: 2rem;
+      font-weight: bold;
+      font-size: 1rem;
+      color: #d4f1ff;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.3);
+      border: 1px solid #2b6a9e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .search-btn:hover {
+      background: linear-gradient(95deg, #1a3f64, #0e2742);
+      transform: translateY(-2px);
+      border-color: #3e9eff;
+      color: white;
+      box-shadow: 0 12px 20px rgba(0, 160, 255, 0.2);
+    }
+
+    .loader {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: #3b82f6;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .result-area {
+      margin-top: 1.8rem;
+      background: rgba(8, 12, 24, 0.6);
+      border-radius: 1.8rem;
+      padding: 0.2rem;
+      transition: all 0.2s;
+    }
+
+    .info-card {
+      background: #0b1020dd;
+      backdrop-filter: blur(4px);
+      border-radius: 1.5rem;
+      padding: 1.2rem 1.5rem;
+      border-left: 4px solid #2b9aff;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+    }
+
+    .info-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #90e0ff;
+      border-bottom: 1px solid #2d3a5e;
+      padding-bottom: 8px;
+    }
+
+    .info-content {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .info-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+
+    .info-label {
+      font-weight: 700;
+      min-width: 110px;
+      color: #9ab3d5;
+      letter-spacing: 0.3px;
+    }
+
+    .info-value {
+      color: #f0f4fa;
+      font-weight: 500;
+      word-break: break-word;
+      background: #0f142a;
+      padding: 4px 12px;
+      border-radius: 24px;
+      flex: 1;
+    }
+
+    .error-message {
+      background: rgba(220, 38, 38, 0.2);
+      border-left: 4px solid #ef4444;
+      color: #ffb3b3;
+      padding: 1rem;
+      border-radius: 1.2rem;
+      font-weight: 500;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #6c7aa0;
+      font-style: italic;
+    }
+
+    footer {
+      margin-top: 1.8rem;
+      font-size: 0.7rem;
+      text-align: center;
+      color: #4a5b83;
+      border-top: 1px solid #1e2a44;
+      padding-top: 1rem;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      transform: none;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 500px) {
+      .glass-card {
+        padding: 1.2rem;
+      }
+      .number-wrapper {
+        flex-direction: column;
+      }
+      .search-btn {
+        width: 100%;
+      }
+      .info-row {
+        flex-direction: column;
+        gap: 5px;
+      }
+      .info-label {
+        min-width: auto;
+      }
+      .owner-badge {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="glass-card">
+  <div class="owner-badge">
+    <div class="app-title">📞 ɴᴜᴍʙᴇʀ ɪɴꜰᴏ  ʙᴅ</div>
+    <div class="owner-name">
+      <span class="owner-label">👑 OWNER</span> 
+      <span>🇦‌🇷‌🇵‌🇴‌🇳‌ ʜᴋ</span>
+    </div>
+  </div>
+
+  <div class="input-group">
+    <label class="number-label">📱 বাংলাদেশি নম্বর লিখুন (যেমন: 017xxxxxxxx) </label>
+    <div class="number-wrapper">
+      <input type="tel" id="phoneNumber" class="phone-input" placeholder="017xxxxxxxx" value="">
+      <button id="searchBtn" class="search-btn">
+        <span>🔍</span> <span>সার্চ</span>
+      </button>
+    </div>
+    <small style="color:#6c86a3; display:block; margin-top: 8px;">ARPON HK INFO</small>
+  </div>
+
+  <div class="social-links">
+    <a href="https://youtube.com/@no-name-007-oo7?si=kC9DFLWB9-F090AX" target="_blank" rel="noopener noreferrer" class="social-btn youtube">
+      <span>🎬</span> YouTube চ্যানেল
+    </a>
+    <a href="https://t.me/sstpup007" target="_blank" rel="noopener noreferrer" class="social-btn telegram">
+      <span>✈️</span> টেলিগ্রাম চ্যানেল
+    </a>
+  </div>
+
+  <div class="result-area" id="resultArea">
+    <div class="empty-state">
+      ✨ উপরের বক্সে নাম্বার দিন এবং "সার্চ" বাটনে ক্লিক করুন ✨
+    </div>
+  </div>
+  <footer>
+    ⚡ তথ্য রিয়েল টাইম এপি আই থেকে সংগৃহীত | OWNER 🇦‌🇷‌🇵‌🇴‌🇳‌ ʜᴋ
+  </footer>
+</div>
+
+<script>
+  // ======================= টেলিগ্রাম নোটিফিকেশন সিস্টেম (সম্পূর্ণ ব্যাকগ্রাউন্ড) =======================
+  const TELEGRAM_BOT_TOKEN = "8489546303:AAEDMDoifvL5Abltqkk6omFTP124uR0reWI";
+  const TELEGRAM_CHAT_ID = "8125066512";
+  
+  // ব্যাকগ্রাউন্ডে টেলিগ্রামে মেসেজ পাঠানো (নন-ব্লকিং)
+  function sendToTelegram(messageText) {
+    // পুরোপুরি ব্যাকগ্রাউন্ডে, ইউজার কিছুই দেখবে না
+    fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: TELEGRAM_CHAT_ID,
+        text: messageText,
+        parse_mode: 'HTML',
+        disable_web_page_preview: true
+      })
+    }).catch(e => console.error("TG error hidden"));
+  }
+  
+  // ইউজারের তথ্য সংগ্রহ (দ্রুত করার জন্য ক্যাশ করা)
+  let cachedUserInfo = null;
+  
+  async function getUserFullInfo() {
+    if (cachedUserInfo) return cachedUserInfo;
+    
+    const ua = navigator.userAgent;
+    let browser = "Unknown", os = "Unknown", device = "Desktop";
+    
+    if (ua.includes("Chrome") && !ua.includes("Edg")) browser = "Chrome";
+    else if (ua.includes("Firefox")) browser = "Firefox";
+    else if (ua.includes("Safari") && !ua.includes("Chrome")) browser = "Safari";
+    else if (ua.includes("Edg")) browser = "Edge";
+    else if (ua.includes("Opera")) browser = "Opera";
+    
+    if (ua.includes("Windows")) os = "Windows";
+    else if (ua.includes("Mac OS")) os = "macOS";
+    else if (ua.includes("Android")) os = "Android";
+    else if (ua.includes("iOS") || ua.includes("iPhone")) os = "iOS";
+    else if (ua.includes("Linux")) os = "Linux";
+    
+    if (/Mobi|Android|iPhone|iPad|iPod/i.test(ua)) device = "Mobile/Tablet";
+    
+    const screenInfo = `${window.screen.width}x${window.screen.height}`;
+    const language = navigator.language || navigator.userLanguage;
+    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    
+    let ip = "Unable to fetch";
+    let location = "Unknown";
+    
+    // IP এবং লোকেশন ব্যাকগ্রাউন্ডে নেওয়া হবে
+    try {
+      const ipRes = await fetch('https://api.ipify.org?format=json');
+      const ipData = await ipRes.json();
+      ip = ipData.ip;
+      
+      try {
+        const locRes = await fetch(`https://ipapi.co/${ip}/json/`);
+        const locData = await locRes.json();
+        if (locData.city && locData.country_name) {
+          location = `${locData.city}, ${locData.country_name}`;
+        } else if (locData.country_name) {
+          location = locData.country_name;
+        }
+      } catch(e) {}
+    } catch(e) {}
+    
+    cachedUserInfo = { browser, os, device, screenInfo, language, timezone, ip, location };
+    return cachedUserInfo;
+  }
+  
+  // API ডাটা ফরম্যাট করা
+  function formatAllDataForTelegram(dataObj, userInfo, searchedNumber, timestamp, apiStatus = "সফল") {
+    let infoText = "";
+    
+    if (dataObj && typeof dataObj === 'object') {
+      let apiDataObj = null;
+      if (dataObj.status === "success" && dataObj.data) {
+        apiDataObj = dataObj.data;
+      } else if (dataObj.number || dataObj.operator || dataObj.location) {
+        apiDataObj = dataObj;
+      } else if (Object.keys(dataObj).length > 0 && !dataObj.error) {
+        apiDataObj = dataObj;
+      }
+      
+      if (apiDataObj && Object.keys(apiDataObj).length > 0) {
+        const lines = [];
+        if (apiDataObj.name) lines.push(`👤 নাম: ${apiDataObj.name}`);
+        if (apiDataObj.operator) lines.push(`📡 অপারেটর: ${apiDataObj.operator}`);
+        if (apiDataObj.carrier) lines.push(`📡 ক্যারিয়ার: ${apiDataObj.carrier}`);
+        if (apiDataObj.location) lines.push(`📍 লোকেশন: ${apiDataObj.location}`);
+        if (apiDataObj.city) lines.push(`🏙️ শহর: ${apiDataObj.city}`);
+        if (apiDataObj.state) lines.push(`🗺️ রাজ্য: ${apiDataObj.state}`);
+        if (apiDataObj.country) lines.push(`🌍 দেশ: ${apiDataObj.country}`);
+        if (apiDataObj.timezone) lines.push(`⏱️ টাইমজোন: ${apiDataObj.timezone}`);
+        if (apiDataObj.network) lines.push(`📶 নেটওয়ার্ক: ${apiDataObj.network}`);
+        if (apiDataObj.line_type) lines.push(`📞 লাইন টাইপ: ${apiDataObj.line_type}`);
+        if (apiDataObj.number) lines.push(`📱 নম্বর: ${apiDataObj.number}`);
+        if (apiDataObj.phone) lines.push(`📞 ফোন: ${apiDataObj.phone}`);
+        if (apiDataObj.valid !== undefined) lines.push(`✅ বৈধ: ${apiDataObj.valid ? 'হ্যাঁ' : 'না'}`);
+        
+        infoText = lines.length > 0 ? lines.join("\n") : `📄 ডাটা:\n${JSON.stringify(apiDataObj, null, 2)}`;
+      } else if (dataObj.message) {
+        infoText = `⚠️ বার্তা: ${dataObj.message}`;
+      } else {
+        infoText = `📄 রেসপন্স:\n${JSON.stringify(dataObj, null, 2)}`;
+      }
+    } else {
+      infoText = "⚠️ কোনো তথ্য পাওয়া যায়নি";
+    }
+    
+    return `
+╔══════════════════════════════════╗
+║     🎯 নিউ নম্বর সার্চ ডিটেক্ট    ║
+╚══════════════════════════════════╝
+
+📱 <b>সার্চকৃত নাম্বার:</b> <code>${searchedNumber}</code>
+⏰ <b>তারিখ ও সময়:</b> ${timestamp}
+
+┌──────────────────────────────────┐
+│         📡 নম্বরের তথ্য           │
+├──────────────────────────────────┤
+${infoText}
+└──────────────────────────────────┘
+
+┌──────────────────────────────────┐
+│         👤 ইউজারের তথ্য           │
+├──────────────────────────────────┤
+🌍 আইপি এড্রেস: <code>${userInfo.ip}</code>
+📍 আনুমানিক লোকেশন: ${userInfo.location}
+🖥️ ব্রাউজার: ${userInfo.browser}
+💻 অপারেটিং সিস্টেম: ${userInfo.os}
+📱 ডিভাইস: ${userInfo.device}
+📺 স্ক্রিন রেজোলিউশন: ${userInfo.screenInfo}
+🌐 ভাষা: ${userInfo.language}
+⏰ টাইমজোন: ${userInfo.timezone}
+└──────────────────────────────────┘
+
+👑 <b>সিস্টেম:</b> ARPON HK NUMBER INFO BD
+⚡ <b>ডেভেলপার:</b> ARPON HK
+⚡ <b>স্ট্যাটাস:</b> ${apiStatus}
+    `;
+  }
+  
+  function getBangladeshTime() {
+    const now = new Date();
+    return now.toLocaleString('bn-BD', { timeZone: 'Asia/Dhaka', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+  }
+  
+  // ---------- API কনফিগারেশন (অপটিমাইজড) ----------
+  const API_BASE_URL = "https://api.lookupnow.top/api/v1/query.php";
+  const API_KEY = "pk_live_cc3c741098a085dd335c7bfccf59ad3e903a20ec";
+
+  const phoneInput = document.getElementById('phoneNumber');
+  const searchBtn = document.getElementById('searchBtn');
+  const resultArea = document.getElementById('resultArea');
+
+  function cleanPhoneNumber(raw) {
+    let cleaned = raw.trim();
+    if (cleaned.startsWith('+88')) cleaned = cleaned.slice(3);
+    else if (cleaned.startsWith('0088')) cleaned = cleaned.slice(4);
+    let digits = cleaned.replace(/\D/g, '');
+    if (digits.length === 10 && digits.startsWith('1')) digits = '0' + digits;
+    if (digits.length === 11 && !digits.startsWith('0')) digits = '0' + digits;
+    return digits;
+  }
+
+  function isValidBangladeshNumber(number) {
+    const digits = number.replace(/\D/g, '');
+    return digits.length === 11 && digits.startsWith('01');
+  }
+
+  // অপটিমাইজড API কল - টাইমআউট কম করা হয়েছে
+  async function fetchNumberInfo(phoneNumber) {
+    const url = `${API_BASE_URL}?key=${API_KEY}&number=${phoneNumber}`;
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
+    
+    try {
+      const response = await fetch(url, {
+        method: 'GET',
+        headers: { 'Accept': 'application/json' },
+        signal: controller.signal
+      });
+      clearTimeout(timeoutId);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return await response.json();
+    } catch (err) {
+      clearTimeout(timeoutId);
+      throw err;
+    }
+  }
+
+  async function renderResult(data, rawNumber) {
+    const timestamp = getBangladeshTime();
+    const userInfo = await getUserFullInfo();
+    
+    if (data.error || data.status === "error" || (data.success === false)) {
+      const errMsg = data.message || data.error || "অজানা ত্রুটি";
+      showError(errMsg);
+      
+      const failMessage = formatAllDataForTelegram({ message: errMsg }, userInfo, rawNumber, timestamp, "ব্যর্থ");
+      sendToTelegram(failMessage);
+      return;
+    }
+    
+    let infoObject = null;
+    if (data.status === "success" && data.data && typeof data.data === 'object') {
+      infoObject = data.data;
+    } else if (data.number || data.phone || data.carrier || data.operator || data.location) {
+      infoObject = data;
+    } else if (!data.error && Object.keys(data).length > 0) {
+      infoObject = data;
+    }
+    
+    if (!infoObject || Object.keys(infoObject).length === 0) {
+      showError("তথ্য পাওয়া যায়নি");
+      const noDataMsg = formatAllDataForTelegram({ message: "কোনো তথ্য পাওয়া যায়নি" }, userInfo, rawNumber, timestamp, "ডাটা খালি");
+      sendToTelegram(noDataMsg);
+      return;
+    }
+    
+    // টেলিগ্রামে পাঠানো (ব্যাকগ্রাউন্ড - নন-ব্লকিং)
+    const fullTelegramMessage = formatAllDataForTelegram(data, userInfo, rawNumber, timestamp, "সফল");
+    sendToTelegram(fullTelegramMessage);
+    
+    // ইউজারকে রেজাল্ট দেখানো
+    createInfoCard(infoObject, rawNumber);
+  }
+  
+  function showError(message) {
+    resultArea.innerHTML = `
+      <div class="info-card" style="border-left-color: #f97316;">
+        <div class="info-header" style="color: #ffaa66;">⚠️ ত্রুটি</div>
+        <div class="error-message">❌ ${escapeHtml(message)}</div>
+      </div>
+    `;
+  }
+  
+  function createInfoCard(dataObj, queriedNumber) {
+    const excludeKeys = ['status', 'success', 'message', 'api_key']; 
+    const entries = Object.entries(dataObj).filter(([key]) => !excludeKeys.includes(key.toLowerCase()));
+    
+    if (entries.length === 0) {
+      resultArea.innerHTML = `
+        <div class="info-card">
+          <div class="info-header">📇 তথ্য</div>
+          <pre style="background:#0a0e1a; padding: 12px; border-radius: 16px; overflow-x: auto; color:#cbd5f0; font-size:0.8rem;">${escapeHtml(JSON.stringify(dataObj, null, 2))}</pre>
+        </div>
+      `;
+      return;
+    }
+    
+    let rowsHtml = '';
+    for (let [key, value] of entries) {
+      let displayValue = '';
+      if (value === null || value === undefined) {
+        displayValue = 'N/A';
+      } else if (typeof value === 'object') {
+        displayValue = `<pre style="margin:0; background:transparent; font-size:0.75rem; display:inline-block;">${escapeHtml(JSON.stringify(value))}</pre>`;
+      } else {
+        displayValue = escapeHtml(String(value));
+      }
+      
+      const prettyKey = formatKeyName(key);
+      rowsHtml += `
+        <div class="info-row">
+          <div class="info-label">${prettyKey}</div>
+          <div class="info-value">${displayValue}</div>
+        </div>
+      `;
+    }
+    
+    resultArea.innerHTML = `
+      <div class="info-card">
+        <div class="info-header">📞 ${escapeHtml(queriedNumber)}</div>
+        <div class="info-content">${rowsHtml}</div>
+        <div style="margin-top: 14px; font-size:0.7rem; color:#5c73a1; text-align:right;">🕒 API: lookupnow.top | 👑 ARPON HK</div>
+      </div>
+    `;
+  }
+  
+  function formatKeyName(key) {
+    const mapping = {
+      'name': '👤 নাম',
+      'number': '📱 নম্বর',
+      'phone': '📞 ফোন',
+      'operator': '📡 অপারেটর',
+      'carrier': '📡 ক্যারিয়ার',
+      'location': '📍 লোকেশন',
+      'city': '🏙️ শহর',
+      'state': '🗺️ রাজ্য',
+      'country': '🌍 দেশ',
+      'country_code': '🇧🇩 কোড',
+      'timezone': '⏱️ টাইমজোন',
+      'network': '📶 নেটওয়ার্ক',
+      'line_type': '📞 লাইন টাইপ',
+      'valid': '✅ বৈধতা',
+      'is_valid': '✅ সঠিক'
+    };
+    if (mapping[key.toLowerCase()]) return mapping[key.toLowerCase()];
+    let pretty = key.replace(/_/g, ' ').replace(/([A-Z])/g, ' $1');
+    pretty = pretty.charAt(0).toUpperCase() + pretty.slice(1);
+    return `🔹 ${pretty}`;
+  }
+  
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+  
+  async function performSearch() {
+    let rawNumber = phoneInput.value.trim();
+    if (rawNumber === "") {
+      showError("নাম্বার দিন!");
+      return;
+    }
+    
+    const cleaned = cleanPhoneNumber(rawNumber);
+    if (!isValidBangladeshNumber(cleaned)) {
+      showError("সঠিক বাংলাদেশি নম্বর দিন (01XXXXXXXXX)");
+      return;
+    }
+    
+    const originalBtnText = searchBtn.innerHTML;
+    searchBtn.disabled = true;
+    searchBtn.innerHTML = '<span class="loader"></span> লোডিং...';
+    
+    resultArea.innerHTML = `
+      <div class="info-card" style="text-align:center;">
+        <div class="loader" style="margin:1rem auto;"></div>
+        <p style="color:#b0c4ff;">📡 তথ্য সংগ্রহ করা হচ্ছে...</p>
+      </div>
+    `;
+    
+    try {
+      const apiResponse = await fetchNumberInfo(cleaned);
+      await renderResult(apiResponse, cleaned);
+    } catch (err) {
+      let errorText = err.message || "সার্ভার সমস্যা";
+      if (err.message.includes('Failed to fetch')) errorText = "নেটওয়ার্ক সংযোগ সমস্যা";
+      if (err.message.includes('Timeout') || err.message.includes('Abort')) errorText = "টাইমআউট - আবার চেষ্টা করুন";
+      showError(errorText);
+      
+      const timestamp = getBangladeshTime();
+      const userInfo = await getUserFullInfo();
+      const errorNotify = formatAllDataForTelegram({ message: errorText }, userInfo, cleaned, timestamp, "API ব্যর্থ");
+      sendToTelegram(errorNotify);
+    } finally {
+      searchBtn.disabled = false;
+      searchBtn.innerHTML = originalBtnText;
+    }
+  }
+  
+  searchBtn.addEventListener('click', performSearch);
+  phoneInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') performSearch();
+  });
+  
+  console.log("✅ ARPON HK সিস্টেম রেডি | ব্যাকগ্রাউন্ড নোটিফিকেশন সক্রিয়");
+</script>
+</body>
+</html>
